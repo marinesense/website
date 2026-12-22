@@ -1,0 +1,6 @@
+# Kept in the repository, left out of the published site
+backup
+.git
+.gitignore
+.dockerignore
+**/.DS_Store

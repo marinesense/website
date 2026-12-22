@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a demo: MarineSense</title>
+<meta name="description" content="A 45-minute online session. We plant a fault in our simulated ship and you watch MarineSense find it.">
+<meta name="theme-color" content="#0b1d3f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="demo" data-sky="day">
+<i class="spark" aria-hidden="true"></i>
+<a class="skip" href="#demo-form">Skip to the form</a>
+
+<header class="top">
+  <a class="brand" href="index.html" aria-label="MarineSense, the story">
+    <svg class="ms-logo" viewBox="60 0 1140 120" width="255" aria-hidden="true">
+      <defs>
+        <linearGradient id="ms-sweep"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <clipPath id="ms-text"><text font-family="'Exo 2','Arial Black',sans-serif" font-style="italic" font-weight="800" font-size="104" x="70" y="96" textLength="340" lengthAdjust="spacingAndGlyphs">Marine</text><text font-family="'Exo 2','Arial Black',sans-serif" font-style="italic" font-weight="800" font-size="104" x="425" y="96" textLength="292" lengthAdjust="spacingAndGlyphs">Sense</text></clipPath>
+        <filter id="ms-glow" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g font-family="'Exo 2','Arial Black',sans-serif" font-style="italic" font-weight="800" font-size="104"><text class="ms-logo-marine" x="70" y="96" textLength="340" lengthAdjust="spacingAndGlyphs">Marine</text><text class="ms-logo-base" fill="#ffc400" stroke="var(--logo-edge)" stroke-width="1.5" stroke-linejoin="round" x="425" y="96" textLength="292" lengthAdjust="spacingAndGlyphs">Sense</text></g>
+      <g clip-path="url(#ms-text)"><polygon class="ms-logo-sweep" points="40,0 140,0 100,120 0,120" fill="url(#ms-sweep)"/></g>
+      <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path class="ms-logo-base" d="M718 92 L754 70 L838 70 L838 40 L862 40 L862 58 L884 58 L884 82 L930 82 L944 90 L957 76 L971 90 L984 80 L999 102 L1014 54 L1028 34 L1041 108 L1053 80 L1066 92 L1078 70 L1091 82 L1190 82" stroke="#ffc400" stroke-width="4"/>
+        <path class="ms-logo-pulse" d="M718 92 L754 70 L838 70 L838 40 L862 40 L862 58 L884 58 L884 82 L930 82 L944 90 L957 76 L971 90 L984 80 L999 102 L1014 54 L1028 34 L1041 108 L1053 80 L1066 92 L1078 70 L1091 82 L1190 82" pathLength="100" stroke="var(--logo-pulse)" stroke-width="4.5" stroke-linecap="butt" filter="url(#ms-glow)"/>
+        <circle class="ms-logo-ring" cx="850" cy="40" r="4" stroke="#ffc400" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+        <circle class="ms-logo-core" cx="850" cy="40" r="3.4" fill="var(--logo-pulse)"/>
+      </g>
+    </svg>
+  </a>
+  <nav aria-label="Main">
+    <a href="index.html">Our story</a>
+    <a href="products.html">Our products</a>
+  </nav>
+</header>
+
+<main id="top"><div class="wrap ask">
+  <div class="why">
+    <h1>Book a demo</h1>
+    <p class="lede">We plant a fault in MarineSense Twin, our simulated ship, and you watch MarineSense find it. It takes 45 minutes, online, with our marine engineers.</p>
+    <picture><source srcset="img/twin-small.webp" media="(max-width: 900px)"><img src="img/twin.webp" width="2688" height="1512" alt="A container ship whose bow is drawn as a glowing digital model"></picture>
+  </div>
+  <form id="demo-form" novalidate>
+    <div class="two">
+      <p><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></p>
+      <p><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required></p>
+    </div>
+    <p><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required></p>
+    <div class="two">
+      <p><label for="role">Role</label><select id="role" name="role"><option>Technical superintendent</option><option>Technical director</option><option>Chief Engineer</option><option>Shipyard or new-build team</option><option>Training team</option><option>Other</option></select></p>
+      <p><label for="fleet">Ships in fleet (optional)</label><input id="fleet" name="fleet" inputmode="numeric"></p>
+    </div>
+    <p><label for="notes">What would you like to see? (optional)</label><textarea id="notes" name="notes" rows="4"></textarea></p>
+    <button class="btn big" type="submit">Request a demo</button>
+    <p id="form-note" role="status">This page is a preview. Requests are not sent yet.</p>
+  </form>
+</div></main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
