@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MarineSense: towards ships that run themselves</title>
-<meta name="description" content="How engine signals become analytics, a digital twin and, in time, ships that look after themselves.">
+<meta name="description" content="How signals from the whole ship become a digital twin, then analytics, then automation, step by step, across a fleet that learns together.">
 <meta name="theme-color" content="#0b1d3f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="preload" as="image" href="img/ship.webp" media="(min-width: 900.02px)">
 <link rel="preload" as="image" href="img/ship-small.webp" media="(max-width: 900px)">
-<link rel="modulepreload" href="scene.js">
-<link rel="modulepreload" href="twin.js">
+<link rel="modulepreload" href="scene.js?v=3">
+<link rel="modulepreload" href="twin.js?v=3">
 <link rel="modulepreload" href="melt.js">
 </head>
 <body class="story" data-sky="day">
@@ -52,22 +52,23 @@
   <div class="veil"></div>
   <canvas id="line"></canvas>
   <div id="tags">
-    <span class="tag" data-at="unit" data-part="1">Main engine, unit 7</span>
-    <span class="tag hot" data-at="hot" data-part="2">Unit 7, 438 °C</span>
-    <span class="tag" data-at="mean" data-part="2">Mean of units, 400 °C</span>
-    <span class="tag hot" data-at="unit7" data-part="3" data-from="2.76">Unit 7, 38 °C high</span>
-    <span class="tag key" data-at="gateway" data-part="3" data-from="2.95">MarineSense</span>
-    <span class="tag" data-at="bridge" data-part="3" data-from="2.95">Bridge</span>
-    <span class="tag" data-at="propeller" data-part="3" data-below data-from="2.72">Propeller</span>
-    <span class="tag" data-at="pumps" data-part="3" data-below data-from="2.8">Cooling pumps</span>
-    <span class="tag" data-at="board" data-part="3" data-from="2.84">Switchboard</span>
-    <span class="tag" data-at="generators" data-part="3" data-below data-from="2.8">Generators</span>
-    <span class="tag" data-at="purifiers" data-part="3" data-below data-from="2.86">Purifiers</span>
-    <span class="tag" data-at="fuel" data-part="3" data-below data-from="2.88">Fuel tank</span>
-    <span class="tag" data-at="engine" data-part="3" data-below data-from="2.72">Main engine</span>
-    <span class="tag key" data-at="brain" data-part="4">MarineSense Brain</span>
-    <span class="tag" data-at="fixed" data-part="4">Unit 7, corrected by the ship</span>
-    <span class="tag key" data-at="core" data-part="5">MarineSense Brain</span>
+    <span class="tag" data-at="engine" data-from="1.6" data-to="2.05" data-below>Main engine</span>
+    <span class="tag" data-at="generators" data-from="1.64" data-to="2.05" data-below>Generators</span>
+    <span class="tag" data-at="board" data-from="1.68" data-to="2.05">Switchboard</span>
+    <span class="tag" data-at="fuel" data-from="1.62" data-to="2.05" data-below>Fuel tank</span>
+    <span class="tag" data-at="pumps" data-from="1.72" data-to="2.05" data-below>Cooling pumps</span>
+    <span class="tag key" data-at="gateway" data-from="1.8" data-to="2.05">MarineSense</span>
+    <span class="tag" data-at="bridge" data-from="1.9" data-to="2.05">Bridge</span>
+    <span class="tag" data-at="propeller" data-from="1.92" data-to="2.05" data-below>Propeller</span>
+    <span class="tag" data-at="cargo" data-from="1.93" data-to="2.05">Cargo</span>
+    <span class="tag" data-at="ballast" data-from="1.94" data-to="2.05" data-below>Ballast</span>
+    <span class="tag" data-at="thruster" data-from="1.95" data-to="2.05" data-below>Bow thruster</span>
+    <span class="tag" data-at="holo" data-from="3.21" data-to="3.37">Unit 7 runs hot. Check the valve.</span>
+    <span class="tag key" data-at="engineer" data-from="3.23" data-to="3.37">The engineer acts</span>
+    <span class="tag" data-at="gate" data-from="3.52" data-to="3.66">Unit 7 runs hot</span>
+    <span class="tag key" data-at="machine" data-from="3.54" data-to="3.66">The system acts</span>
+    <span class="tag" data-at="mind" data-from="3.86" data-to="4.05">Unit 7 runs hot</span>
+    <span class="tag key" data-at="stern" data-from="3.88" data-to="4.05">The ship acts</span>
   </div>
 </div>
 
@@ -76,48 +77,60 @@
     <div class="parts">
       <div class="copy part on">
         <h1>Ships that <em>run themselves.</em></h1>
-        <p class="lede">That is the future MarineSense is building. It begins with a single signal from the engine.</p>
-        <p class="acts"><button class="btn" type="button" data-part="1"><i class="signal-dot"></i>Follow the signal</button><a class="btn quiet narrow" href="products.html">Skip to products</a></p>
+        <p class="lede">That is the future MarineSense is building. It begins with the signals a ship already gives.</p>
+        <p class="acts"><button class="btn" type="button" data-part="1"><i class="signal-dot"></i>Follow the signals</button><a class="btn quiet narrow" href="products.html">Skip to products</a></p>
       </div>
       <div class="copy part">
-        <h2>Engine signal</h2>
-        <p class="claim">The ship is already talking.</p>
-        <p>Every temperature, pressure and load says something about the health of the machinery. MarineSense listens to all of it.</p>
-      </div>
-      <div class="copy part">
-        <h2>Analytics</h2>
-        <p class="claim">Signals become understanding.</p>
-        <p>Compared with its neighbours and its own past, unit 7 stands out. It runs 38 °C above the mean and has climbed for 19 days.</p>
-      </div>
-      <div class="copy part">
-        <h2>Digital twin</h2>
-        <p class="claim">The ship becomes a living copy of itself.</p>
-        <p>Every machine, and everything that passes between them:</p>
-        <ul class="flows">
-          <li class="fuel" data-from="2.86"><b>Fuel</b> tank to purifiers to engine</li>
-          <li class="power" data-from="2.90"><b>Power</b> generators to switchboard to pumps</li>
-          <li class="water" data-from="2.94"><b>Cooling</b> pumps to engine and generators</li>
-          <li class="signal" data-from="2.97"><b>Signals</b> every machine to MarineSense</li>
+        <h2>Signals</h2>
+        <p class="claim">The whole ship is talking.</p>
+        <p>Not only the engine room. Every area sends its own readings, day and night:</p>
+        <ul class="flows areas">
+          <li class="drive" data-from="0.5"><b>Propulsion</b> engine, shaft, propeller</li>
+          <li class="power" data-from="0.58"><b>Power</b> generators, switchboard</li>
+          <li class="water" data-from="0.66"><b>Fluids</b> fuel, cooling, lube oil</li>
+          <li class="nav" data-from="0.74"><b>Bridge</b> speed, position, weather</li>
+          <li class="load" data-from="0.82"><b>Hull</b> cargo, ballast, draught</li>
         </ul>
       </div>
       <div class="copy part">
-        <h2>Automation</h2>
-        <p class="claim">Then the twin becomes the brain.</p>
-        <p>In the ship we are working towards, MarineSense finds the fault, works out the answer and carries it out. Nobody has to be watching the gauge.</p>
+        <h2>Digital twin</h2>
+        <p class="claim">Together, the signals draw the ship.</p>
+        <p>Joined up, they show the whole ship at work, and how each part depends on the others:</p>
+        <ul class="flows">
+          <li class="fuel" data-from="1.62"><b>Fuel</b> tank to purifiers to engine</li>
+          <li class="power" data-from="1.68"><b>Power</b> generators to switchboard to pumps</li>
+          <li class="water" data-from="1.74"><b>Cooling</b> pumps to engine and generators</li>
+          <li class="signal" data-from="1.88"><b>Signals</b> every area to MarineSense</li>
+        </ul>
       </div>
       <div class="copy part">
-        <h2>The future</h2>
-        <p class="claim">One ship, then the whole industry.</p>
-        <p>Ships will depend less on people and more on the MarineSense Brain. What one ship learns, every ship will know.</p>
+        <h2>Analytics</h2>
+        <p class="claim">One signal is a reading. Many together are an answer.</p>
+        <p>MarineSense reads the parts of the ship against each other: heat with load, fuel with speed and weather, power with cargo.</p>
+        <p>What no single gauge can show starts to stand out.</p>
+      </div>
+      <div class="copy part">
+        <h2>Automation</h2>
+        <p class="claim">Then, step by step, the ship learns to act.</p>
+        <ol class="levels">
+          <li data-from="3.16"><i>Today</i><b>People act</b><span>Analytics show what needs doing. The marine engineer does it.</span></li>
+          <li data-from="3.46"><i>Next</i><b>Systems act</b><span>Software agents, linked directly to the machinery, carry out the action.</span></li>
+          <li data-from="3.78"><i>In time</i><b>The ship acts</b><span>It finds, decides and acts by itself: a fully autonomous ship.</span></li>
+        </ol>
+      </div>
+      <div class="copy part">
+        <h2>The learning fleet</h2>
+        <p class="claim">When one ship learns, the whole fleet gets better.</p>
+        <p>The MarineSense model keeps teaching itself. What it learns on one ship improves it on every ship in the fleet, and automation gets smoother with each voyage.</p>
         <p class="acts"><a class="btn big" href="products.html">See our products</a></p>
         <p class="note">This is our vision. Today MarineSense advises and the engineer decides. Readings are examples and pictures are computer-generated.</p>
       </div>
     </div>
-    <ol class="rail" aria-label="From signal to the future">
-      <li><button type="button" data-part="1">Signal</button></li><li><button type="button" data-part="2">Analytics</button></li><li><button type="button" data-part="3">Digital twin</button></li><li><button type="button" data-part="4">Automation</button></li><li><button type="button" data-part="5">Future</button></li>
+    <ol class="rail" aria-label="From signals to a learning fleet">
+      <li><button type="button" data-part="1">Signals</button></li><li><button type="button" data-part="2">Digital twin</button></li><li><button type="button" data-part="3">Analytics</button></li><li><button type="button" data-part="4">Automation</button></li><li><button type="button" data-part="5">Fleet</button></li>
     </ol>
   </div></section>
 </main>
-<script type="module" src="main.js"></script>
+<script type="module" src="main.js?v=3"></script>
 </body>
 </html>

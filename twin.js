@@ -7,9 +7,9 @@ const LEN = 228, HALF = 16, DECK = 12.3, KEEL = -11;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
 
 /* Places the page can label. */
-export const SPOTS = { engine: [48, -10, 5], unit7: [38.5, 9, 1], generators: [84, -10, 3], board: [80, 9, 1], pumps: [24, -10, 9], fuel: [121, -10, 6], purifiers: [105, -10, 2], gateway: [66, 15, 2], bridge: [47, 36, 4], propeller: [2, -11.5, 0] };
+export const SPOTS = { engine: [48, -10, 5], unit7: [38.5, 9, 1], generators: [84, -10, 3], board: [80, 9, 1], pumps: [24, -10, 9], fuel: [121, -10, 6], purifiers: [105, -10, 2], gateway: [66, 15, 2], bridge: [47, 36, 4], propeller: [2, -11.5, 0], cargo: [135, 12.3, 16], ballast: [160, -10, 8], thruster: [204, -8, 0] };
 
-const HULL = 0, CARGO = 1, HOUSE = 2, MACHINE = 3, SPIN = 4, FUEL = 5, POWER = 6, WATER = 7, SIGNAL = 8, SEA = 9;
+const HULL = 0, CARGO = 1, HOUSE = 2, MACHINE = 3, SPIN = 4, FUEL = 5, POWER = 6, WATER = 7, SIGNAL = 8, SEA = 9, HOT = 10, WELL = 11; // unit 7 is drawn twice, hot and well, and one of them shows
 const WHITE = [1, 1, 1], ICE = [0.72, 0.93, 1], GOLD = [1, 0.82, 0.2], RED = [1, 0.3, 0.2], STEEL = [0.86, 0.95, 1], ORANGE = [1, 0.62, 0.3], CYAN = [0.45, 0.97, 1];
 
 function model() {
@@ -70,9 +70,9 @@ function model() {
   /* Main engine: bedplate, frame, eight units, exhaust receiver and turbocharger. */
   box(MACHINE, 33, 63, -9, -6.5, -5, 5, STEEL); box(MACHINE, 34, 62, -6.5, 1, -3.6, 3.6, STEEL); box(MACHINE, 34.5, 61.5, 1, 3.2, -4.4, 4.4, STEEL);
   for (let n = 0; n < 8; n++) {
-    const x = 59.6 - n * 3.35, hot = n === 6, c = hot ? RED : STEEL; // unit 1 is at the forward end
-    drum(MACHINE, [x, 3.2, 1], 'y', 1.35, 4.2, c); drum(MACHINE, [x, 7.4, 1], 'y', 0.75, 1.2, c, { n: 10 });
-    box(MACHINE, x - 1.05, x + 1.05, -4.8, -1, 3.6, 3.7, STEEL, { ea: 0.9 }); path(MACHINE, [[x, 7.6, 0], [x, 9, -2.4]], hot ? RED : WHITE, 0.9, 2.2);
+    const x = 59.6 - n * 3.35; // unit 1 is at the forward end
+    for (const [g, c, wire] of n === 6 ? [[HOT, RED, RED], [WELL, STEEL, WHITE]] : [[MACHINE, STEEL, WHITE]]) { drum(g, [x, 3.2, 1], 'y', 1.35, 4.2, c); drum(g, [x, 7.4, 1], 'y', 0.75, 1.2, c, { n: 10 }); path(g, [[x, 7.6, 0], [x, 9, -2.4]], wire, 0.9, 2.2); }
+    box(MACHINE, x - 1.05, x + 1.05, -4.8, -1, 3.6, 3.7, STEEL, { ea: 0.9 });
   }
   drum(MACHINE, [34, 9.4, -3], 'x', 1.4, 27, STEEL); drum(MACHINE, [29.5, 8.4, -2], 'x', 2.5, 4, STEEL, { r2: 1.5 });
   /* Shaft, propeller and rudder. */
@@ -90,13 +90,16 @@ function model() {
   /* Gateway and the ship's server: MarineSense. */
   box(MACHINE, 63.4, 68.6, 10, 14, -1.6, 1.6, GOLD, { w: 1.8 }); box(MACHINE, 45, 49, 20, 25, -2, 2, GOLD, { w: 1.6 });
 
+  /* Ballast tanks along the bottom. */
+  for (const x of [134, 148, 162, 176]) box(MACHINE, x, x + 11, -10, -5.5, -7, 7, CYAN, { fill: 0.22, ea: 0.6 });
+
   /* What passes between them. */
   const run = (g, c, w, ...paths) => paths.forEach((p) => path(g, p, c, 1, w * 1.5));
   run(FUEL, ORANGE, 3, [[114, -8, 6], [111, -8, 4], [108, -8.4, 2]], [[106, -6, 1], [103.6, -6, 1]], [[100, -8, 3], [98, -10, 5], [66, -10, 5], [64, -8, 5], [62, -5, 4]], [[98, -10, 5], [96, -10, 4], [94, -8, 3]]);
   run(POWER, GOLD, 2.6, [[77, -4, 1], [77, 2, 1]], [[88, -4, 1], [86, 0, 1], [86, 2, 1]], [[99, -4, 1], [99, 1, 1], [89, 4, 1]], [[71, 7, 1], [70, 10.6, 5], [31, 10.9, 7], [29, 8, 8], [29, -3, 8]], [[31, 10.9, 7], [24, 8, 8], [24, -3, 8]], [[24, 8, 8], [19, 6, 8], [19, -3, 8]], [[19, 6, 8], [6, 6, 4], [2, 5.5, 2]]);
   run(WATER, CYAN, 3, [[19, -8, 9.5], [24, -8, 9.5], [29, -8, 9.5], [32, -7, 7], [34, -4, 4]], [[62, 2, 4.6], [35, 2, 4.6], [32, -1, 8], [30, -5, 9]], [[34, -9.6, 6], [68, -9.6, 6], [72, -7, 3]]);
   const HUB = [66, 12, 2];
-  run(SIGNAL, WHITE, 2.2, [[39.5, 8.6, 2], [41, 13.4, 3], [60, 13.4, 3], HUB], [[53, 8.6, 2], [55, 12.4, 3], HUB], [[79, 8, 1], [77, 11.5, 2], HUB], [[84, -4, 2], [84, 0.6, 3], [69.4, 0.6, 3], [68, 8, 2], HUB], [[105, -3, 2], [105, 11, 3], [80, 12.4, 3], HUB], [[121, 1.5, 6], [119, 13.4, 5], [80, 13.4, 3], HUB], [[24, -3.4, 8], [22, 11.6, 8], [40, 14.2, 6], HUB], [[-1, 7, 2], [6, 14.6, 5], [40, 15, 5], HUB]);
+  run(SIGNAL, WHITE, 2.2, [[39.5, 8.6, 2], [41, 13.4, 3], [60, 13.4, 3], HUB], [[53, 8.6, 2], [55, 12.4, 3], HUB], [[79, 8, 1], [77, 11.5, 2], HUB], [[84, -4, 2], [84, 0.6, 3], [69.4, 0.6, 3], [68, 8, 2], HUB], [[105, -3, 2], [105, 11, 3], [80, 12.4, 3], HUB], [[121, 1.5, 6], [119, 13.4, 5], [80, 13.4, 3], HUB], [[24, -3.4, 8], [22, 11.6, 8], [40, 14.2, 6], HUB], [[-1, 7, 2], [6, 14.6, 5], [40, 15, 5], HUB], [[204, -3, 0], [204, 6, 4], [136, 7.5, 6], [80, 7.5, 6], HUB], [[182, -5.5, 5], [182, 2, 6], [134, 4, 6], [80, 5.5, 6], HUB], [[153, -5.5, 5], [153, 3.2, 6]], [[183, 12.3, 15], [135, 11, 15], [84, 11, 12], HUB], [[151, 12.3, 15], [151, 11.3, 15]], [[119, 12.3, 15], [119, 11, 15]]);
   run(SIGNAL, GOLD, 3, [[66, 14, 1], [64, 18, 1], [56, 22.5, 1], [49, 22.5, 1]], [[47, 25, 1], [47, 32, 1]]);
 
   /* The sea as a grid, fading out from the ship. */
@@ -105,7 +108,7 @@ function model() {
 }
 
 const CAMERA = `
-uniform vec3 eye, right, up, ahead; uniform vec3 lens; uniform vec2 res; uniform float time, dpr, lift, cutA, cutB; uniform float show[10];
+uniform vec3 eye, right, up, ahead; uniform vec3 lens; uniform vec2 res; uniform float time, dpr, lift, cutA, cutB; uniform float show[12];
 vec3 cam(vec3 p) { vec3 d = p - eye; float z = dot(d, ahead); return vec3(lens.x + lens.z * dot(d, right) / z, lens.y - lens.z * dot(d, up) / z, z); }
 vec3 move(vec3 p, float g) {
   if (g == 1.0) p.y += lift * (14.0 + 5.0 * sin(p.x * 0.05));
@@ -147,7 +150,7 @@ export function createTwin(canvas, small) {
   let drawn = true, view = null, skin = null;
   const program = (v, f, layout) => {
     const p = gl.createProgram();
-    for (const [k, code] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const s = gl.createShader(k); gl.shaderSource(s, code.replace(/show\[int\(g \+ 0\.5\)\]/g, 'pick(g)').replace('vec3 cam(', 'float pick(float g) { float o = 0.0; for (int i = 0; i < 10; i++) if (abs(float(i) - g) < 0.5) o = show[i]; return o; }\nvec3 cam(')); gl.compileShader(s); gl.attachShader(p, s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s)); }
+    for (const [k, code] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const s = gl.createShader(k); gl.shaderSource(s, code.replace(/show\[int\(g \+ 0\.5\)\]/g, 'pick(g)').replace('vec3 cam(', 'float pick(float g) { float o = 0.0; for (int i = 0; i < 12; i++) if (abs(float(i) - g) < 0.5) o = show[i]; return o; }\nvec3 cam(')); gl.compileShader(s); gl.attachShader(p, s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s)); }
     gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.warn('The twin could not start.', gl.getProgramInfoLog(p));
     const u = {}, stride = layout.reduce((n, [, w]) => n + w, 0);
     for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n.replace('[0]', '')] = gl.getUniformLocation(p, n); }
@@ -158,7 +161,7 @@ export function createTwin(canvas, small) {
   const L = program(LINE_V, LINE_F, [['a', 3], ['b', 3], ['col', 4], ['info', 4], ['corner', 3]]), F = program(FACE_V, FACE_F, [['a', 3], ['col', 4], ['g', 1]]), S = program(SKIN_V, SKIN_F, [['a', 2], ['col', 4], ['r', 2]]);
   if (!L.ok || !F.ok || !S.ok) return null;
   const { lines, faces } = model(), quad = [[0, -1], [0, 1], [1, 1], [0, -1], [1, 1], [1, -1]], data = { under: [], over: [], flow: [] };
-  for (const [a, b, c, alpha, g, s0, s1, seed, w] of lines) { const to = g === MACHINE || g === SPIN ? data.over : g >= FUEL && g <= SIGNAL ? data.flow : data.under; for (const [e, side] of quad) to.push(...a, ...b, ...c, alpha, g, s0, s1, seed, e, side, w); }
+  for (const [a, b, c, alpha, g, s0, s1, seed, w] of lines) { const to = g === MACHINE || g === SPIN || g >= HOT ? data.over : g >= FUEL && g <= SIGNAL ? data.flow : data.under; for (const [e, side] of quad) to.push(...a, ...b, ...c, alpha, g, s0, s1, seed, e, side, w); }
   const under = fill(L, data.under), over = fill(L, data.over), flows = fill(L, data.flow), solid = fill(F, faces.flatMap(([p, c, alpha, g]) => [...p, ...c, alpha, g]));
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthFunc(gl.LEQUAL);
 

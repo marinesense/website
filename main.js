@@ -4,23 +4,23 @@ const steps = $$('.step'), links = $$('.dock a'), top_ = $('.top'), after = $('.
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let ship = null, planted = false, current = -1;
 
-/* Where the page is, as a number: 2 is the third scene held still, 2.5 is halfway to the fourth. */
+/* Where the page is, as a number: 2 is the third scene held still, 2.5 is halfway to the fourth. A change starts well before the end of one
+   part and finishes just inside the next, so a link to a part always lands on it at rest. */
 function position() {
-  const y = innerHeight / 2;
+  const y = innerHeight / 2, OUT = 1.2 * innerHeight, IN = 0.45 * innerHeight;
   let i = steps.findIndex((s) => s.getBoundingClientRect().bottom > y);
   if (i < 0) i = steps.length - 1;
-  const r = steps[i].getBoundingClientRect(), t = (y - r.top) / r.height, edge = Math.min(0.28, (0.45 * innerHeight) / r.height);
-  const ease = (x) => x * x * (3 - 2 * x);
-  if (t < edge && i > 0) return i - 1 + ease(0.5 + Math.max(0, t) / edge / 2);
-  if (t > 1 - edge && i < steps.length - 1) return i + ease((t - 1 + edge) / edge / 2);
+  const r = steps[i].getBoundingClientRect();
+  if (i > 0 && y - r.top < IN) return i - 1 + (OUT + Math.max(0, y - r.top)) / (OUT + IN);
+  if (i < steps.length - 1 && r.bottom - y < OUT) return i + (OUT - (r.bottom - y)) / (OUT + IN);
   return i;
 }
 
-/* The story: 0 is the ship, then signal, analytics, twin, automation and the future. It rests on each before moving on. */
+/* The story: 0 is the ship, then signals, the twin, analytics, automation and the fleet. It rests on each before moving on. */
 const intro = $('#intro'), parts = $$('.part'), rail = $$('.rail button'), LAST = parts.length - 1;
 const reach = () => Math.max(1, intro.offsetHeight - innerHeight);
-/* How much scrolling each change gets. The third, from readings to digital twin, is the heart of the story. */
-const LENGTHS = [1.7, 1.3, 3.4, 1.4, 1.3], TOTAL = LENGTHS.reduce((a, b) => a + b, 0), START = LENGTHS.reduce((a, n) => [...a, a[a.length - 1] + n], [0]);
+/* How much scrolling each change gets. The twin is the heart of the story, and automation goes through three levels. */
+const LENGTHS = [1.7, 4, 2, 4, 1.7], TOTAL = LENGTHS.reduce((a, b) => a + b, 0), START = LENGTHS.reduce((a, n) => [...a, a[a.length - 1] + n], [0]);
 function story() {
   const x = Math.min(1, Math.max(0, (scrollY - intro.offsetTop) / reach())) * TOTAL; let i = 0; while (i < LAST - 1 && x > START[i + 1]) i++;
   const n = LENGTHS[i], f = Math.min(1, Math.max(0, (x - START[i] - 0.2) / (n - 0.4))); return i + (n > 2 ? f : f * f * (3 - 2 * f));
@@ -40,7 +40,7 @@ panels.forEach((p) => p.classList.add('part')); if (panels.length) document.body
 }));
 /* The signal starts as the dot in the opening button. */
 const port = () => { const r = $('.part .btn .signal-dot').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-const builds = $$('.flows li'), partAt = (q) => q > 2.3 && q < 3.4 ? 3 : Math.round(q); // the twin's words arrive with the scan
+const builds = $$('.flows li, .levels li'), ARRIVE = [0.45, 1.1, 2.4, 3.1, 4.5], partAt = (q) => ARRIVE.filter((a) => q >= a).length; // when each part's words arrive
 function showPart(q) {
   document.body.classList.toggle('sent', q > 0.005);
   builds.forEach((b) => b.classList.toggle('on', q >= +b.dataset.from));
@@ -104,7 +104,7 @@ const NAMES = {
 function choose() {
   if (intro) return;
   const on = new Set(boxes.filter((b) => b.checked).map((b) => b.value));
-  const [name, text] = NAMES[[...on].join(' ')];
+  const [name, text] = NAMES[[...on].sort().join(' ')];
   $('#pack-name').textContent = name; $('#pack-text').textContent = text;
   tags.forEach((t) => { if (t.dataset.product) t.dataset.off = on.has(t.dataset.product) ? '' : '1'; });
   $('#ask').href = 'demo.html' + (on.size ? '?with=' + [...on].map((k) => ({ connect: 'pulse', crew: 'watch', sim: 'twin', llm: 'brain' })[k]).join(',') : '');
@@ -113,13 +113,13 @@ function choose() {
 boxes.forEach((b) => b.addEventListener('change', choose));
 
 /* Tags follow points on the ship, and hide when they would leave the screen or sit under the words. */
-const tagInfo = tags.map((el) => ({ el, at: el.dataset.at, part: el.dataset.part, from: +el.dataset.from || 0, below: 'below' in el.dataset, on: (el.dataset.on || '').split(' ').map(Number) }));
+const tagInfo = tags.map((el) => ({ el, at: el.dataset.at, from: +el.dataset.from || 0, to: +el.dataset.to, below: 'below' in el.dataset, on: (el.dataset.on || '').split(' ').map(Number) }));
 function placeTags(step, project, q) {
   if (!intro) q = -1;
   const wide = innerWidth > 900, placed = [];
   const panel = (q >= 0 ? parts[partAt(q)] : steps[Math.round(step)].querySelector('.copy')).getBoundingClientRect();
-  for (const { el, at, on, part, from, below } of tagInfo) {
-    let show = from ? q >= from && q < 3.06 : part ? q >= 0 && Math.abs(q - part) < 0.12 : q < 0 && on.some((n) => Math.abs(step - n) < 0.2) && !el.dataset.off;
+  for (const { el, at, on, from, to, below } of tagInfo) {
+    let show = from ? q >= from && q < to : q < 0 && on.some((n) => Math.abs(step - n) < 0.2) && !el.dataset.off;
     if (show) {
       const [x, y] = project(at), w = el.offsetWidth, h = el.offsetHeight;
       const left = Math.min(innerWidth - w - 8, Math.max(8, x - w / 2)); let up = below ? y + 12 : y - h - 10;
@@ -138,8 +138,8 @@ if (!intro) try { // the playable demos, each opened by its Try button; without 
 } catch (error) { console.warn('The playable windows could not start.', error); }
 choose(); onScroll();
 try {
-  const { createScene } = await import('./scene.js');
-  ship = await createScene($('#ship'), $('#dots'), $('#twin-view'), { line: $('#line'), port: intro && port, onFrame: placeTags, reduced: () => motion.matches, names: intro ? ['ship', 'engine', 'mind'] : ['ship', 'engine', 'crew', 'twin', 'mind'] });
+  const { createScene } = await import('./scene.js?v=3');
+  ship = await createScene($('#ship'), $('#dots'), $('#twin-view'), { line: $('#line'), port: intro && port, onFrame: placeTags, reduced: () => motion.matches, names: intro ? ['ship', 'crew', 'engine', 'mind'] : ['ship', 'engine', 'mind', 'crew', 'twin'] });
   motion.addEventListener('change', () => ship.refresh());
   current = -1; choose(); onScroll();
 } catch (error) {

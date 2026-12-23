@@ -87,8 +87,8 @@ a.tag.on { pointer-events: auto; cursor: pointer; } a.tag:hover { background: #f
 .tag.hot, .tag.down { border-color: #ff8a70; color: #ffc2b4; }
 
 main { position: relative; pointer-events: none; }
-.step { pointer-events: none; min-height: 190vh; min-height: 190svh; }
-.step#intro { min-height: 1080vh; min-height: 1080svh; }
+.step { pointer-events: none; min-height: 260vh; min-height: 260svh; }
+.step#intro { min-height: 1500vh; min-height: 1500svh; }
 /* The opening story: six short texts share one place, and a line below shows how far the signal has come. */
 #intro .pin { flex-direction: column; align-items: stretch; justify-content: center; }
 .parts { flex: 1; display: grid; align-items: center; }
@@ -106,8 +106,8 @@ main { position: relative; pointer-events: none; }
 @keyframes signal { to { transform: scale(2.3); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .signal-dot::after { animation: none; } }
 /* The rest of the words are drawn in from the left, behind the same light. */
-.part > :is(p:not(.claim), ul) { mask: linear-gradient(90deg, #000 42%, transparent 58%) 100% 0 / 260% 100% no-repeat; transition: mask-position .3s; }
-.part.on > :is(p:not(.claim), ul) { mask-position: 0 0; transition: mask-position .95s .45s cubic-bezier(.3,.6,.2,1); }
+.part > :is(p:not(.claim), ul, ol) { mask: linear-gradient(90deg, #000 42%, transparent 58%) 100% 0 / 260% 100% no-repeat; transition: mask-position .3s; }
+.part.on > :is(p:not(.claim), ul, ol) { mask-position: 0 0; transition: mask-position .95s .45s cubic-bezier(.3,.6,.2,1); }
 .part h1 em { font-style: normal; color: #0b6fb8; }
 .rail { --done: 0; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; pointer-events: auto; padding: 6px 16px 0; margin: 0 -16px; border-radius: 14px; background: rgb(244 250 255 / .88); }
 .rail::before, .rail::after { content: ''; position: absolute; left: 16px; right: 16px; top: 6px; height: 3px; border-radius: 2px; background: rgb(11 29 63 / .2); }
@@ -118,12 +118,19 @@ main { position: relative; pointer-events: none; }
 .flows li { display: grid; grid-template-columns: 34px 74px 1fr; align-items: center; gap: 10px; color: var(--soft); font-size: 16px; line-height: 1.35; opacity: .5; transition: opacity .4s; }
 .flows li.on { opacity: 1; } .flows b { color: var(--text); font-weight: 600; }
 .flows li::before { content: ''; height: 16px; border-radius: 4px; background: linear-gradient(var(--c) 0 0) center / 100% 4px no-repeat #0f63b0; }
+.areas li { grid-template-columns: 26px 92px 1fr; } .areas li::before { height: 18px; width: 18px; border-radius: 50%; background: var(--c); border: 4px solid #0f63b0; }
+.drive { --c: #ff8a5c; } .nav { --c: #fff; } .load { --c: #7dffb0; }
+/* The three levels of automation, one after the other. */
+.levels { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.levels li { display: grid; grid-template-columns: 74px 1fr; column-gap: 14px; padding-left: 14px; border-left: 4px solid rgb(11 29 63 / .18); opacity: .5; transition: opacity .4s, border-color .4s; }
+.levels li.on { opacity: 1; border-color: #0b6fb8; } .levels li.on:last-child { border-color: var(--yellow); }
+.levels i { font: 600 15px/1.7 var(--head); color: #0b5a98; } .levels b { font: 600 18px/1.4 var(--head); color: var(--text); } .levels span { grid-column: 2; color: var(--soft); font-size: 16px; line-height: 1.4; }
 .fuel { --c: #ff9e4d; } .power { --c: #ffd133; } .water { --c: #73f7ff; } .signal { --c: #fff; }
 .dock { position: fixed; z-index: 5; left: var(--gutter); right: var(--gutter); bottom: 28px; transition: opacity .25s, visibility .25s; }
 .dock.rail { background: rgb(244 250 255 / .97); } .dock a { padding-top: 14px; }
 .dock.away { opacity: 0; visibility: hidden; }
 .products .pin { padding-bottom: 104px; }
-.products .step#products { min-height: 150vh; min-height: 150svh; }
+.products .step#products { min-height: 210vh; min-height: 210svh; }
 .lineup { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .lineup a { display: block; height: 100%; padding: 12px 14px; border: 1.5px solid var(--edge); border-radius: 10px; background: var(--glass); color: var(--soft); font-size: 15px; line-height: 1.4; text-decoration: none; }
 .lineup a:hover { border-color: #0b6fb8; background: #fff; } .lineup b { display: block; font: 600 18px/1.4 var(--head); color: var(--text); }
@@ -156,6 +163,8 @@ main { position: relative; pointer-events: none; }
 .chat .a { color: var(--text); }
 .chat .src { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
 .chat .src span { padding: 3px 9px; border: 1px solid var(--edge); border-radius: 6px; }
+/* What a product shares with the others. */
+.joins { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--text); } .joins span { display: flex; flex: none; gap: 4px; } .joins img { flex: none; width: 26px; height: 26px; }
 .copy .soon { font-size: 15px; }
 
 .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -217,6 +226,7 @@ form textarea { resize: vertical; } form [aria-invalid="true"] { border-color: #
   .dock { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; }
   .products .pin { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); } .next { display: none; } .btn.narrow { display: inline-flex; }
   .flows { gap: 5px; } .flows li { grid-template-columns: 26px 62px 1fr; gap: 8px; font-size: 14px; }
+  .areas li { grid-template-columns: 20px 78px 1fr; } .levels { gap: 7px; } .levels li { grid-template-columns: 54px 1fr; column-gap: 8px; padding-left: 10px; } .levels i { font-size: 13px; line-height: 1.75; } .levels b { font-size: 16px; } .levels span { font-size: 14px; line-height: 1.35; }
   .lineup { gap: 8px; } .lineup a { padding: 9px 11px; font-size: 14px; }
   .ask { grid-template-columns: 1fr; padding: 92px 16px 32px; }
   .cols { grid-template-columns: 1fr; }

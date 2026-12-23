@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Our products: MarineSense</title>
-<meta name="description" content="MarineSense Pulse, Watch, Twin and Brain. Take one product, or combine them in a package.">
+<meta name="description" content="MarineSense Pulse, Twin, Brain and Watch: four products that work as one. Take one product, or combine them in a package.">
 <meta name="theme-color" content="#0b1d3f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="stylesheet" href="play.css">
 <link rel="preload" as="image" href="img/ship.webp" media="(min-width: 900.02px)">
 <link rel="preload" as="image" href="img/ship-small.webp" media="(max-width: 900px)">
-<link rel="modulepreload" href="scene.js">
+<link rel="modulepreload" href="scene.js?v=3">
 </head>
 <body class="products" data-sky="day">
 <i class="spark" aria-hidden="true"></i>
@@ -46,16 +46,18 @@
 
 <div class="stage" aria-hidden="true">
   <canvas id="ship"></canvas>
+  <canvas id="twin-view"></canvas>
   <div class="veil"></div>
+  <canvas id="line"></canvas>
   <div id="tags">
-    <span class="tag key" data-at="gateway" data-on="1">Pulse gateway</span>
+    <span class="tag key" data-at="gateway" data-on="1 2">Pulse gateway</span>
     <span class="tag" data-at="engine" data-on="1">Main engine</span>
     <span class="tag" data-at="generators" data-on="1">Generator</span>
     <span class="tag" data-at="pumps" data-on="1">Pumps</span>
-    <span class="tag fault" data-at="unit7" data-on="2 3"><b data-fault="Unit 7, 38 °C high" data-ok="Unit 7, normal">Unit 7, 38 °C high</b></span>
-    <span class="tag key" data-at="server" data-on="4">MarineSense Brain, on board</span>
-    <span class="tag down" data-at="link" data-on="4">No satellite link</span>
-    <span class="tag key" data-at="twin" data-on="3">Simulated ship</span>
+    <span class="tag fault" data-at="unit7" data-on="2 4"><b data-fault="Unit 7, 38 °C high" data-ok="Unit 7, normal">Unit 7, 38 °C high</b></span>
+    <span class="tag key" data-at="server" data-on="3">MarineSense Brain, on board</span>
+    <span class="tag down" data-at="link" data-on="3">No satellite link</span>
+    <span class="tag key" data-at="twin" data-on="2">Simulated ship</span>
     <span class="tag key" data-at="connect" data-on="5" data-product="connect">MarineSense Pulse</span>
     <span class="tag key" data-at="crew" data-on="5" data-product="crew">MarineSense Watch</span>
     <span class="tag key" data-at="llm" data-on="5" data-product="llm">MarineSense Brain</span>
@@ -66,12 +68,12 @@
 <main id="top">
   <section class="step" id="products"><div class="pin"><div class="copy">
     <h1>Our products</h1>
-    <p class="lede">Each one is a step from engine signals towards a ship that runs itself. Take one, or take them together.</p>
+    <p class="lede">Four products that work as one. Each builds on the one before, from the first signal to the crew’s hands. Take one, or take them together.</p>
     <ul class="lineup">
       <li><a href="#pulse"><img class="icon" src="icons/pulse.svg" width="40" height="40" alt=""><b>Pulse</b><span>The signal. Reads the ship’s systems.</span></a></li>
-      <li><a href="#watch"><img class="icon" src="icons/watch.svg" width="40" height="40" alt=""><b>Watch</b><span>The analytics. An app that shows the crew what changed.</span></a></li>
       <li><a href="#twin"><img class="icon" src="icons/twin.svg" width="40" height="40" alt=""><b>Twin</b><span>The digital twin. A simulated ship to test on.</span></a></li>
       <li><a href="#brain"><img class="icon" src="icons/brain.svg" width="40" height="40" alt=""><b>Brain</b><span>The answers. A language model that runs on board.</span></a></li>
+      <li><a href="#watch"><img class="icon" src="icons/watch.svg" width="40" height="40" alt=""><b>Watch</b><span>The crew’s app. Shows what changed and what to do.</span></a></li>
     </ul>
   </div></div></section>
 
@@ -79,15 +81,8 @@
     <div class="named"><img class="icon" src="icons/pulse.svg" width="68" height="68" alt=""><h2><small>MarineSense</small> Pulse</h2></div>
     <p class="claim">Every signal from the ship, in one place.</p>
     <p>Pulse is a read-only box that brings the ship’s alarm system, engines, generators and pumps into one stream. It listens. It never sends a command back.</p>
+    <p class="joins"><span><img src="icons/pulse.svg" width="26" height="26" alt=""><img src="icons/twin.svg" width="26" height="26" alt=""><img src="icons/brain.svg" width="26" height="26" alt=""><img src="icons/watch.svg" width="26" height="26" alt=""></span>One stream of signals that the other three share.</p>
     <p class="hintline"><b>In the demo:</b> unplug a system, follow a signal, or try to send a command.</p>
-    <p class="acts"><a class="btn quiet next" href="#watch">Next: Watch</a></p>
-  </div></div></section>
-
-  <section class="step" id="watch"><div class="pin"><div class="copy">
-    <div class="named"><img class="icon" src="icons/watch.svg" width="68" height="68" alt=""><h2><small>MarineSense</small> Watch</h2></div>
-    <p class="claim">The whole watch on one screen.</p>
-    <p>Watch is the crew’s app: live signals, alarms, advisories and logs for every machine on board. Each advisory shows the readings behind it.</p>
-    <p class="hintline"><b>In the demo:</b> press unit 7, open its advisory, then search the log.</p>
     <p class="acts"><a class="btn quiet next" href="#twin">Next: Twin</a></p>
   </div></div></section>
 
@@ -95,6 +90,7 @@
     <div class="named"><img class="icon" src="icons/twin.svg" width="68" height="68" alt=""><h2><small>MarineSense</small> Twin</h2></div>
     <p class="claim">The same ship, without the risk.</p>
     <p>Twin is a working simulation of the engine room, from the main engine and generators to purifiers and switchboards. You run the machinery, or plant a fault for the crew to find.</p>
+    <p class="joins"><span><img src="icons/pulse.svg" width="26" height="26" alt=""><img src="icons/twin.svg" width="26" height="26" alt=""></span>The same signals as Pulse, on a ship you can safely test.</p>
     <p class="hintline"><b>In the demo:</b> move the lever, change generators, or plant a fault and look for it in Watch.</p>
     <p class="acts"><a class="btn quiet next" href="#brain">Next: Brain</a></p>
   </div></div></section>
@@ -103,8 +99,18 @@
     <div class="named"><img class="icon" src="icons/brain.svg" width="68" height="68" alt=""><h2><small>MarineSense</small> Brain</h2></div>
     <p class="claim">Answers on board, even when the link drops.</p>
     <p>Brain is a language model on the ship’s own server. It answers from the ship’s manuals and live readings, and shows where each answer came from.</p>
+    <p class="joins"><span><img src="icons/twin.svg" width="26" height="26" alt=""><img src="icons/brain.svg" width="26" height="26" alt=""></span>Reads the same signals, from the ship or from Twin.</p>
     <p class="hintline"><b>In the demo:</b> ask a question, then open the page the answer came from.</p>
     <p class="soon"><i class="flag">In development</i> Carrying out a task across several applications, with a person approving each step.</p>
+    <p class="acts"><a class="btn quiet next" href="#watch">Next: Watch</a></p>
+  </div></div></section>
+
+  <section class="step" id="watch"><div class="pin"><div class="copy">
+    <div class="named"><img class="icon" src="icons/watch.svg" width="68" height="68" alt=""><h2><small>MarineSense</small> Watch</h2></div>
+    <p class="claim">The whole watch on one screen.</p>
+    <p>Watch is the crew’s app: live signals, alarms, advisories and logs for every machine on board. Each advisory shows the readings behind it.</p>
+    <p class="joins"><span><img src="icons/brain.svg" width="26" height="26" alt=""><img src="icons/watch.svg" width="26" height="26" alt=""></span>Puts Pulse’s signals and Brain’s answers in the crew’s hands.</p>
+    <p class="hintline"><b>In the demo:</b> press unit 7, open its advisory, then search the log.</p>
     <p class="acts"><a class="btn quiet next" href="#package">Next: Build a package</a></p>
   </div></div></section>
 
@@ -113,9 +119,9 @@
     <p>Choose the products you need and watch them light up on the ship.</p>
     <fieldset class="picks"><legend class="sr">Products in your package</legend>
       <label><input type="checkbox" value="connect" checked><span><b><img class="icon" src="icons/pulse.svg" width="24" height="24" alt="">Pulse</b>Signals from the ship’s systems</span></label>
-      <label><input type="checkbox" value="crew" checked><span><b><img class="icon" src="icons/watch.svg" width="24" height="24" alt="">Watch</b>The crew’s app for signals and logs</span></label>
-      <label><input type="checkbox" value="llm" checked><span><b><img class="icon" src="icons/brain.svg" width="24" height="24" alt="">Brain</b>Offline answers from manuals</span></label>
       <label><input type="checkbox" value="sim" checked><span><b><img class="icon" src="icons/twin.svg" width="24" height="24" alt="">Twin</b>Training and testing ashore</span></label>
+      <label><input type="checkbox" value="llm" checked><span><b><img class="icon" src="icons/brain.svg" width="24" height="24" alt="">Brain</b>Offline answers from manuals</span></label>
+      <label><input type="checkbox" value="crew" checked><span><b><img class="icon" src="icons/watch.svg" width="24" height="24" alt="">Watch</b>The crew’s app for signals and logs</span></label>
     </fieldset>
     <div class="read" aria-live="polite"><p class="pack"><b id="pack-name"></b><span id="pack-text"></span></p></div>
     <p class="acts"><a class="btn" id="ask" href="demo.html">Ask about this package</a></p>
@@ -141,9 +147,9 @@
         <thead><tr><th scope="col">Product</th><th scope="col">Working today</th><th scope="col">Still to come</th></tr></thead>
         <tbody>
           <tr><th scope="row"><img class="icon" src="icons/pulse.svg" width="30" height="30" alt="">MarineSense Pulse</th><td>Read-only gateway software, running against Twin</td><td>The finished hardware unit, and the first ship</td></tr>
-          <tr><th scope="row"><img class="icon" src="icons/watch.svg" width="30" height="30" alt="">MarineSense Watch</th><td>Signals, 3D ship, advisories, manuals, maintenance and logs, in simulation</td><td>First sea-trial installation, planned for 2027</td></tr>
-          <tr><th scope="row"><img class="icon" src="icons/brain.svg" width="30" height="30" alt="">MarineSense Brain</th><td>Answers from manuals and readings, with sources</td><td>Final onboard hardware, and tasks across applications</td></tr>
           <tr><th scope="row"><img class="icon" src="icons/twin.svg" width="30" height="30" alt="">MarineSense Twin</th><td>Main engine, generators, purifiers, switchboards and oily water separator</td><td>More machinery and exercises</td></tr>
+          <tr><th scope="row"><img class="icon" src="icons/brain.svg" width="30" height="30" alt="">MarineSense Brain</th><td>Answers from manuals and readings, with sources</td><td>Final onboard hardware, and tasks across applications</td></tr>
+          <tr><th scope="row"><img class="icon" src="icons/watch.svg" width="30" height="30" alt="">MarineSense Watch</th><td>Signals, 3D ship, advisories, manuals, maintenance and logs, in simulation</td><td>First sea-trial installation, planned for 2027</td></tr>
         </tbody></table></div>
     </div></section>
     <section class="close"><div class="wrap">
@@ -155,8 +161,8 @@
   </div>
 </main>
 <ol class="rail dock" aria-label="Products">
-  <li><a href="#pulse">Pulse</a></li><li><a href="#watch">Watch</a></li><li><a href="#twin">Twin</a></li><li><a href="#brain">Brain</a></li><li><a href="#package">Packages</a></li>
+  <li><a href="#pulse">Pulse</a></li><li><a href="#twin">Twin</a></li><li><a href="#brain">Brain</a></li><li><a href="#watch">Watch</a></li><li><a href="#package">Packages</a></li>
 </ol>
-<script type="module" src="main.js"></script>
+<script type="module" src="main.js?v=3"></script>
 </body>
 </html>
